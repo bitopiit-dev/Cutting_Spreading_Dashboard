@@ -11,6 +11,10 @@ Hourly production and efficiency dashboard for the Spreading Section of Baridhi 
 - Target vs achievement charts with efficiency trend
 - CSV export, TV mode, and automatic save in the browser
 
+## Live dashboard
+
+https://bitopiit-dev.github.io/Cutting_Spreading_Dashboard/
+
 ## Use
 
 Open `index.html` in any browser. Edit operator name, ID, target and hourly cells directly on the
