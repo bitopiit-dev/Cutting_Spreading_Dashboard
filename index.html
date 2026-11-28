@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baridhi Garments Limited — Spreading Hourly Production & Efficiency</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:radial-gradient(1200px 500px at 50% -80px,#0a2c52 0%,#04101f 55%);color:#f4f7fb;padding:12px}
+  .wrap{max-width:1900px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(145deg,#0ea5e9,#0369a1);display:grid;place-items:center;font-size:28px;box-shadow:0 0 18px #0ea5e966}
+  h1{font-size:27px;line-height:1.1}.sub{color:#c7d6ea;font-size:14px}
+  .pills{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{border:1.5px solid #2b6ea8;border-radius:10px;padding:7px 14px;font-weight:700;background:#071a30}
+  .pill b{background:#0284c7;border-radius:6px;padding:1px 8px}
+  .glow{height:3px;background:linear-gradient(90deg,transparent,#38bdf8,transparent);margin:10px 0 4px;box-shadow:0 0 14px #38bdf8}
+  .title{text-align:center;font-size:25px;font-weight:800;margin:6px 0 10px}
+  .title .ic{color:#38bdf8}
+  .kpibar{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid #2b6ea8;border-radius:12px;background:#071a30;overflow:hidden;margin-bottom:12px}
+  .kpi{display:flex;gap:12px;align-items:center;padding:12px 16px}
+  .kpi+.kpi{border-left:1px solid #1e4a7a}
+  .kpi .ic{font-size:30px}.kpi .l{font-size:13px;color:#c7d6ea}.kpi .v{font-size:24px;font-weight:800}
+  .green{color:#4ade80}.red{color:#f87171}.cyan{color:#38bdf8}
+  .tables{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1.5px solid #2b6ea8;border-radius:12px;background:#051423;overflow:hidden}
+  .card h2{background:linear-gradient(90deg,#075985,#0284c7,#075985);text-align:center;font-size:20px;padding:7px}
+  .oprow{display:flex;gap:12px;align-items:center;padding:10px 12px}
+  .photo{width:62px;height:62px;border-radius:8px;background:linear-gradient(145deg,#1e4a7a,#0b1e38);display:grid;place-items:center;font-size:30px;border:1px solid #2b6ea8}
+  .opname input{background:transparent;border:0;color:#fff;font-size:19px;font-weight:700;width:190px}
+  .opname .id{color:#c7d6ea;font-size:13px}.opname .id input{background:transparent;border:0;color:#fff;width:90px}
+  .mini{flex:1;border:1.5px solid #2b6ea8;border-radius:10px;text-align:center;padding:5px 4px;background:#071a30}
+  .mini .l{font-size:12px;color:#c7d6ea}.mini .v{font-size:19px;font-weight:800}
+  .mini input{background:transparent;border:0;color:#fff;font-size:19px;font-weight:800;width:78px;text-align:center}
+  .mini.effbox{border-color:#22c55e;background:#052e16}
+  .progrow{display:flex;gap:10px;align-items:center;padding:2px 12px 10px}
+  .progrow .lab{font-weight:700;font-size:14px;white-space:nowrap}
+  .progress{flex:1;height:22px;background:#0b1e38;border-radius:11px;position:relative;overflow:hidden}
+  .progress .bar{height:100%;background:linear-gradient(90deg,#0284c7,#22c55e)}
+  .progress span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .pct{border:1.5px solid #22c55e;color:#4ade80;border-radius:14px;padding:2px 10px;font-weight:800;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid #16324f;padding:4px 5px;text-align:center}
+  th{background:#0b1e38;color:#e2eefc}
+  td input{width:100%;background:transparent;color:#fff;border:0;text-align:center;font-size:13px}
+  td input:focus{background:#0b1e38;outline:1px solid #38bdf8}
+  .e90{background:#15803d}.e75{background:#4d7c0f}.e60{background:#a16207}.e45{background:#9a3412}.e0{background:#991b1b}
+  .foot{display:flex;justify-content:space-around;padding:8px;font-weight:700;border-top:1px solid #16324f;flex-wrap:wrap;gap:6px}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .chartcard{border:1.5px solid #2b6ea8;border-radius:12px;background:#051423;padding:10px 12px}
+  .chartcard h3{text-align:center;font-size:16px;margin-bottom:4px}
+  .legend{display:flex;gap:18px;justify-content:center;font-size:12px;color:#c7d6ea}
+  .panel{border:1.5px solid #2b6ea8;border-radius:12px;background:#071a30;padding:12px;margin-top:14px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+  label{font-size:12px;color:#9fb2cc;display:block;margin-bottom:4px}
+  .panel input,.panel select{background:#051423;color:#fff;border:1px solid #2b6ea8;border-radius:8px;padding:8px}
+  button{background:#0284c7;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+  button.ghost{background:#0b1e38;border:1px solid #2b6ea8}
+  .credit{text-align:right;color:#d9a441;font-weight:800;margin-top:8px}
+  @media(max-width:1150px){.tables,.charts{grid-template-columns:1fr}.kpibar{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">▦</div><div><h1>Baridhi Garments Limited (BGL)</h1><div class="sub">Spreading Section – Hourly Production &amp; Efficiency</div></div></div>
+    <div class="pills"><div class="pill">Unit: <b>SFB 7</b></div><div class="pill" id="datePill"></div><div class="pill" id="clockPill"></div></div>
+  </div>
+  <div class="glow"></div>
+  <div class="title"><span class="ic">▥</span> Hourly Production &amp; Efficiency Status</div>
+  <div class="kpibar" id="kpis"></div>
+  <div class="tables" id="tables"></div>
+  <div class="charts" id="charts"></div>
+
+  <div class="panel" id="entryPanel">
+    <div class="row">
+      <div><label>Table</label><select id="fTable"></select></div>
+      <div><label>Hour (1-10)</label><input id="fHour" type="number" min="1" max="10" value="1"></div>
+      <div><label>Yard</label><input id="fYard" type="number" min="0" value="0"></div>
+      <div><label>Loss (min)</label><input id="fLoss" type="number" min="0" value="0"></div>
+      <div><label>Loss reason</label><select id="fReason"><option value="">—</option><option>Machine Breakdown</option><option>No Fabric</option><option>Power Failure</option><option>No Permission</option><option>Operator Absent</option><option>Quality Hold</option><option>Other</option></select></div>
+      <button onclick="saveEntry()">Save entry</button>
+      <button class="ghost" onclick="exportCsv()">Export CSV</button>
+      <button class="ghost" onclick="resetDay()">Reset day</button>
+      <button class="ghost" onclick="toggleTv()">TV mode</button>
+    </div>
+    <div style="margin-top:8px;color:#9fb2cc;font-size:13px">Hourly cells, operator name, ID and target are editable. Data saves automatically in this browser.</div>
+  </div>
+  <div class="credit">@2026 K/Arifur Rahman</div>
+</div>
+<script>
+const KEY='bgl-spreading-v2';
+const sample=()=>[
+ {name:'Table 01',operator:'Operator 01',opId:'',target:8000,hours:[705,655,575,715,365,640,725,380,330,0].map((y,i)=>({yard:y,loss:[0,0,0,0,28,0,0,18,0,0][i],reason:['','','','','Machine Breakdown','','','Power Failure','',''][i]}))},
+ {name:'Table 02',operator:'Operator 02',opId:'',target:8000,hours:[745,665,610,750,395,675,760,410,470,0].map((y,i)=>({yard:y,loss:[0,0,0,0,40,0,0,12,0,0][i],reason:['','','','','No Fabric','','','No Permission','',''][i]}))},
+];
+let tables=JSON.parse(localStorage.getItem(KEY)||'null')||sample();
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function stats(t){const ht=t.target/10;let cum=0,loss=0,entered=0;const rows=t.hours.map((h,i)=>{cum+=+h.yard||0;loss+=+h.loss||0;if((+h.yard||0)>0||(+h.loss||0)>0)entered=i+1;return{...h,cum,eff:ht?Math.round((+h.yard||0)/ht*100):0}});return{rows,achieved:cum,loss,entered,eff:entered?Math.round(cum/(ht*entered)*1000)/10:0,avg:entered?Math.round(cum/entered):0,progress:t.target?Math.round(cum/t.target*1000)/10:0}}
+function eclass(e){return e>=85?'e90':e>=75?'e75':e>=60?'e60':e>=45?'e45':'e0'}
+function chart(t,s){
+ const W=680,H=230,x0=52,y0=190,bw=46,gap=15,maxY=800;let bars='',pts='';
+ s.rows.forEach((r,i)=>{const x=x0+i*(bw+gap),h=Math.min(r.yard,maxY)/maxY*150;bars+=`<rect x="${x}" y="${y0-h}" width="${bw}" height="${h}" rx="3" fill="url(#bg)"/><text x="${x+bw/2}" y="${y0+16}" fill="#c7d6ea" font-size="11" text-anchor="middle">${i+1}</text>`;const ly=y0-Math.min(r.eff,110)/110*150;pts+=`${x+bw/2},${ly} `;bars+=`<circle cx="${x+bw/2}" cy="${ly}" r="4" fill="#f59e0b"/>`});
+ let grid='';[0,150,300,450,600,750].forEach(v=>{const y=y0-v/maxY*150;grid+=`<line x1="${x0}" y1="${y}" x2="${W-40}" y2="${y}" stroke="#16324f"/><text x="${x0-6}" y="${y+4}" fill="#9fb2cc" font-size="10" text-anchor="end">${v}</text>`});
+ const ty=y0-150;
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs>${grid}<line x1="${x0}" y1="${ty}" x2="${W-40}" y2="${ty}" stroke="#f4f7fb" stroke-dasharray="6 4"/>${bars}<polyline points="${pts}" fill="none" stroke="#f59e0b" stroke-width="3"/><text x="${W-34}" y="${ty+4}" fill="#9fb2cc" font-size="10">100%</text><text x="${W-34}" y="${y0+4}" fill="#9fb2cc" font-size="10">0%</text></svg>`;
+}
+function render(){
+ const all=tables.map(stats);
+ const totAch=all.reduce((a,s)=>a+s.achieved,0),totLoss=all.reduce((a,s)=>a+s.loss,0);
+ const enteredTarget=tables.reduce((a,t,i)=>a+(t.target/10)*all[i].entered,0);
+ const overall=enteredTarget?Math.round(totAch/enteredTarget*1000)/10:0;
+ const maxEntered=Math.max(...all.map(s=>s.entered),0);
+ document.getElementById('kpis').innerHTML=`
+  <div class="kpi"><div class="ic cyan">◎</div><div><div class="l">Target (Each Table)</div><div class="v">${fmt(tables[0].target)} yd</div></div></div>
+  <div class="kpi"><div class="ic cyan">▦</div><div><div class="l">Total Achieved</div><div class="v">${fmt(totAch)} yd</div></div></div>
+  <div class="kpi"><div class="ic green">◉</div><div><div class="l">Overall Efficiency</div><div class="v green">${overall}%</div></div></div>
+  <div class="kpi"><div class="ic red">◷</div><div><div class="l">Total Loss Time</div><div class="v">${Math.floor(totLoss/60)} hr ${totLoss%60} min</div></div></div>
+  <div class="kpi"><div class="ic cyan">▥</div><div><div class="l">Hourly Avg. Yard</div><div class="v">${maxEntered?fmt(totAch/maxEntered):0} yd/hr</div></div></div>`;
+ document.getElementById('tables').innerHTML=tables.map((t,ti)=>{const s=all[ti];
+  const rows=s.rows.map((r,i)=>`<tr><td>${i+1}</td><td><input type="number" value="${r.yard}" onchange="editCell(${ti},${i},'yard',this.value)"></td><td>${fmt(r.cum)}</td><td class="${eclass(r.eff)}">${r.eff}%</td><td><input type="number" value="${r.loss}" onchange="editCell(${ti},${i},'loss',this.value)"></td><td><input value="${r.reason||''}" onchange="editCell(${ti},${i},'reason',this.value)"></td></tr>`).join('');
+  return `<div class="card"><h2>${t.name}</h2>
+   <div class="oprow"><div class="photo">👤</div>
+    <div class="opname"><input value="${t.operator}" onchange="editOp(${ti},'operator',this.value)"><div class="id">ID: <input value="${t.opId}" onchange="editOp(${ti},'opId',this.value)"></div></div>
+    <div class="mini"><div class="l">◎ Target</div><div class="v"><input type="number" value="${t.target}" onchange="editOp(${ti},'target',this.value)"> yd</div></div>
+    <div class="mini"><div class="l">▦ Achieved</div><div class="v">${fmt(s.achieved)} yd</div></div>
+    <div class="mini effbox"><div class="l">▥ Eff.</div><div class="v green">${s.eff}%</div></div>
+   </div>
+   <div class="progrow"><div class="lab">▦ Yard Progress</div><div class="progress"><div class="bar" style="width:${Math.min(s.progress,100)}%"></div><span>${fmt(s.achieved)} / ${fmt(t.target)} yd</span></div><div class="pct">${s.progress}%</div></div>
+   <table><tr><th>Hour</th><th>Yard</th><th>Cumu.</th><th>Eff%</th><th>Loss Min</th><th>Loss Reason</th></tr>${rows}</table>
+   <div class="foot"><span>▦ Total Loss Time: ${s.loss} min</span><span>▥ Hourly Avg. Yard: ${fmt(s.avg)} yd/hr</span></div>
+  </div>`}).join('');
+ document.getElementById('charts').innerHTML=tables.map((t,ti)=>`<div class="chartcard"><h3>${t.name} – Target vs Achievement (Yard &amp; Efficiency)</h3>${chart(t,all[ti])}<div class="legend"><span>■ Yard (Hourly)</span><span>- - Target (800 yd)</span><span>● Eff%</span></div></div>`).join('');
+ document.getElementById('fTable').innerHTML=tables.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
+ localStorage.setItem(KEY,JSON.stringify(tables));
+}
+function editCell(ti,i,f,v){tables[ti].hours[i][f]=f==='reason'?v:(+v||0);render()}
+function editOp(ti,f,v){tables[ti][f]=f==='target'?(+v||0):v;render()}
+function saveEntry(){const ti=+fTable.value,h=Math.min(10,Math.max(1,+fHour.value||1))-1;tables[ti].hours[h]={yard:+fYard.value||0,loss:+fLoss.value||0,reason:fReason.value};render()}
+function resetDay(){if(confirm('Reset all hourly data for a new day?')){tables.forEach(t=>t.hours=t.hours.map(()=>({yard:0,loss:0,reason:''})));render()}}
+function toggleTv(){const p=document.getElementById('entryPanel');p.style.display=p.style.display==='none'?'block':'none'}
+function exportCsv(){let csv='Table,Operator,Hour,Yard,Cumulative,Eff%,Loss Min,Loss Reason\n';tables.forEach(t=>{const s=stats(t);s.rows.forEach((r,i)=>{csv+=`${t.name},${t.operator},${i+1},${r.yard},${r.cum},${r.eff},${r.loss},"${r.reason||''}"\n`})});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='baridhi-spreading-report.csv';a.click()}
+function tick(){const n=new Date();datePill.textContent=n.toLocaleDateString('en-GB');clockPill.textContent=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}
+setInterval(tick,1000);tick();render();
+</script>
+</body>
+</html>
