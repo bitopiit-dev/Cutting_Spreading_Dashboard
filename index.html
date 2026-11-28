@@ -85,17 +85,21 @@
       <button class="ghost" onclick="resetDay()">Reset day</button>
       <button class="ghost" onclick="toggleTv()">TV mode</button>
     </div>
-    <div style="margin-top:8px;color:#9fb2cc;font-size:13px">Hourly cells, operator name, ID and target are editable. Data saves automatically in this browser.</div>
+    <div style="margin-top:8px;color:#9fb2cc;font-size:13px">Hourly cells, operator name, ID and target are editable. Use the <a href="entry.html" style="color:#38bdf8">entry page</a> for supervisor data entry; the dashboard updates live.</div>
   </div>
   <div class="credit">@2026 K/Arifur Rahman</div>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="data.js"></script>
 <script>
 const KEY='bgl-spreading-v2';
 const sample=()=>[
  {name:'Table 01',operator:'Operator 01',opId:'',target:8000,hours:[705,655,575,715,365,640,725,380,330,0].map((y,i)=>({yard:y,loss:[0,0,0,0,28,0,0,18,0,0][i],reason:['','','','','Machine Breakdown','','','Power Failure','',''][i]}))},
  {name:'Table 02',operator:'Operator 02',opId:'',target:8000,hours:[745,665,610,750,395,675,760,410,470,0].map((y,i)=>({yard:y,loss:[0,0,0,0,40,0,0,12,0,0][i],reason:['','','','','No Fabric','','','No Permission','',''][i]}))},
 ];
-let tables=JSON.parse(localStorage.getItem(KEY)||'null')||sample();
+let tables=SpreadingData.sample();
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 function stats(t){const ht=t.target/10;let cum=0,loss=0,entered=0;const rows=t.hours.map((h,i)=>{cum+=+h.yard||0;loss+=+h.loss||0;if((+h.yard||0)>0||(+h.loss||0)>0)entered=i+1;return{...h,cum,eff:ht?Math.round((+h.yard||0)/ht*100):0}});return{rows,achieved:cum,loss,entered,eff:entered?Math.round(cum/(ht*entered)*1000)/10:0,avg:entered?Math.round(cum/entered):0,progress:t.target?Math.round(cum/t.target*1000)/10:0}}
 function eclass(e){return e>=85?'e90':e>=75?'e75':e>=60?'e60':e>=45?'e45':'e0'}
@@ -106,7 +110,7 @@ function chart(t,s){
  const ty=y0-150;
  return `<svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs>${grid}<line x1="${x0}" y1="${ty}" x2="${W-40}" y2="${ty}" stroke="#f4f7fb" stroke-dasharray="6 4"/>${bars}<polyline points="${pts}" fill="none" stroke="#f59e0b" stroke-width="3"/><text x="${W-34}" y="${ty+4}" fill="#9fb2cc" font-size="10">100%</text><text x="${W-34}" y="${y0+4}" fill="#9fb2cc" font-size="10">0%</text></svg>`;
 }
-function render(){
+function render(save=true){
  const all=tables.map(stats);
  const totAch=all.reduce((a,s)=>a+s.achieved,0),totLoss=all.reduce((a,s)=>a+s.loss,0);
  const enteredTarget=tables.reduce((a,t,i)=>a+(t.target/10)*all[i].entered,0);
@@ -133,7 +137,7 @@ function render(){
   </div>`}).join('');
  document.getElementById('charts').innerHTML=tables.map((t,ti)=>`<div class="chartcard"><h3>${t.name} – Target vs Achievement (Yard &amp; Efficiency)</h3>${chart(t,all[ti])}<div class="legend"><span>■ Yard (Hourly)</span><span>- - Target (800 yd)</span><span>● Eff%</span></div></div>`).join('');
  document.getElementById('fTable').innerHTML=tables.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
- localStorage.setItem(KEY,JSON.stringify(tables));
+ if(save) SpreadingData.save(tables);
 }
 function editCell(ti,i,f,v){tables[ti].hours[i][f]=f==='reason'?v:(+v||0);render()}
 function editOp(ti,f,v){tables[ti][f]=f==='target'?(+v||0):v;render()}
@@ -142,7 +146,7 @@ function resetDay(){if(confirm('Reset all hourly data for a new day?')){tables.f
 function toggleTv(){const p=document.getElementById('entryPanel');p.style.display=p.style.display==='none'?'block':'none'}
 function exportCsv(){let csv='Table,Operator,Hour,Yard,Cumulative,Eff%,Loss Min,Loss Reason\n';tables.forEach(t=>{const s=stats(t);s.rows.forEach((r,i)=>{csv+=`${t.name},${t.operator},${i+1},${r.yard},${r.cum},${r.eff},${r.loss},"${r.reason||''}"\n`})});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='baridhi-spreading-report.csv';a.click()}
 function tick(){const n=new Date();datePill.textContent=n.toLocaleDateString('en-GB');clockPill.textContent=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}
-setInterval(tick,1000);tick();render();
+setInterval(tick,1000);tick();SpreadingData.init(t=>{tables=t;render(false);});
 </script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spreading Data Entry — Baridhi Garments Limited</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#04101f;color:#f4f7fb;padding:16px}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{font-size:24px}.sub{color:#9fb2cc;margin:4px 0 14px}
+  .card{background:#071a30;border:1.5px solid #2b6ea8;border-radius:14px;padding:16px;margin-bottom:14px}
+  label{font-size:13px;color:#9fb2cc;display:block;margin:12px 0 5px}
+  input,select{width:100%;background:#051423;color:#fff;border:1px solid #2b6ea8;border-radius:9px;padding:11px;font-size:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{width:100%;background:#0284c7;color:#fff;border:0;border-radius:10px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+  button.ghost{background:#0b1e38;border:1px solid #2b6ea8}
+  .msg{margin-top:12px;font-weight:700;color:#4ade80;min-height:22px}
+  .mode{font-size:13px;color:#facc15;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border:1px solid #16324f;padding:5px;text-align:center}
+  th{background:#0b1e38;color:#7dd3fc}
+  a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Spreading Data Entry</h1>
+  <div class="sub">Baridhi Garments Limited — hourly yard entry. Saved data appears on the dashboard live.</div>
+  <div class="card">
+    <div class="grid">
+      <div><label>Table</label><select id="fTable"></select></div>
+      <div><label>Hour (1-10)</label><input id="fHour" type="number" min="1" max="10" value="1"></div>
+    </div>
+    <label>Yard achieved</label><input id="fYard" type="number" min="0" value="0">
+    <div class="grid">
+      <div><label>Loss (min)</label><input id="fLoss" type="number" min="0" value="0"></div>
+      <div><label>Loss reason</label><select id="fReason"><option value="">—</option><option>Machine Breakdown</option><option>No Fabric</option><option>Power Failure</option><option>No Permission</option><option>Operator Absent</option><option>Quality Hold</option><option>Other</option></select></div>
+    </div>
+    <button onclick="saveEntry()">Save entry</button>
+    <div class="msg" id="msg"></div>
+    <div class="mode" id="mode"></div>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div><label>Operator name</label><input id="fOp"></div>
+      <div><label>Operator ID</label><input id="fOpId"></div>
+    </div>
+    <label>Table target (yd)</label><input id="fTarget" type="number" min="0">
+    <button class="ghost" onclick="saveOp()">Save operator / target</button>
+  </div>
+  <div class="card"><h3>Today so far</h3><div id="summary"></div></div>
+  <p><a href="index.html">Open dashboard</a></p>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="data.js"></script>
+<script>
+let tables = SpreadingData.sample();
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function renderSummary(){
+  document.getElementById('summary').innerHTML = tables.map(t=>{
+    const ach=t.hours.reduce((a,h)=>a+(+h.yard||0),0), loss=t.hours.reduce((a,h)=>a+(+h.loss||0),0);
+    return `<table><tr><th>${t.name}</th><th>Achieved</th><th>Loss</th></tr><tr><td>${t.operator}</td><td>${fmt(ach)} / ${fmt(t.target)} yd</td><td>${loss} min</td></tr></table>`;
+  }).join('');
+  const sel=document.getElementById('fTable');
+  sel.innerHTML=tables.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
+  fillOp();
+}
+function fillOp(){ const t=tables[+fTable.value||0]; fOp.value=t.operator; fOpId.value=t.opId; fTarget.value=t.target; }
+fTable.addEventListener('change', fillOp);
+function saveEntry(){
+  const ti=+fTable.value, h=Math.min(10,Math.max(1,+fHour.value||1))-1;
+  tables[ti].hours[h]={yard:+fYard.value||0, loss:+fLoss.value||0, reason:fReason.value};
+  SpreadingData.save(tables);
+  msg.textContent=`Saved: ${tables[ti].name}, Hour ${h+1} — dashboard updated.`;
+  renderSummary();
+}
+function saveOp(){
+  const ti=+fTable.value;
+  tables[ti].operator=fOp.value; tables[ti].opId=fOpId.value; tables[ti].target=+fTarget.value||0;
+  SpreadingData.save(tables);
+  msg.textContent='Operator / target saved.';
+  renderSummary();
+}
+SpreadingData.init(t=>{ tables=t; renderSummary();
+  mode.textContent = SpreadingData.mode==='firebase' ? 'Live sync: Firebase (all devices)' : 'Local mode: syncs tabs on this browser only. Add Firebase config for multi-device sync (see SETUP.md).';
+});
+</script>
+</body>
+</html>
