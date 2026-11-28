@@ -1,13 +1,10 @@
-// Paste your Firebase web app config here to enable multi-device live sync.
-// Firebase console -> Project settings -> Your apps -> Web app -> Config.
-// Until this is filled, the dashboard works in local mode (same-browser sync only).
-window.FIREBASE_CONFIG = null;
-// Example:
-// window.FIREBASE_CONFIG = {
-//   apiKey: "AIza...",
-//   authDomain: "your-project.firebaseapp.com",
-//   projectId: "your-project",
-//   storageBucket: "your-project.appspot.com",
-//   messagingSenderId: "1234567890",
-//   appId: "1:1234567890:web:abcdef"
-// };
+// Firebase web config for multi-device live sync (Firestore: spreading/current).
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC4Xgeq7DgFAihpM-wh6Slb81dmcsPvN9I",
+  authDomain: "cutting-spreading-dashboard.firebaseapp.com",
+  projectId: "cutting-spreading-dashboard",
+  storageBucket: "cutting-spreading-dashboard.firebasestorage.app",
+  messagingSenderId: "1079190359127",
+  appId: "1:1079190359127:web:0eefae1f7cff39d0eb6712",
+  measurementId: "G-GWZ4P6NF8F"
+};
